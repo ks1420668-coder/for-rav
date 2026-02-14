@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rav ❤️</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:'Segoe UI', cursive;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.screen {
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.active {
+    display:flex;
+}
+
+button {
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    background:white;
+    color:#ff4b7d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+.heart {
+    position:absolute;
+    color:white;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to {
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+.message-box {
+    max-width:650px;
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+}
+
+.hidden {
+    display:none;
+}
+
+.photo-container {
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.photo-container img {
+    width:180px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+
+<h1>Hey Rav ❤️</h1>
+
+<p>I made something special for you...</p>
+
+<button onclick="nextScreen(2)">Click me 😌</button>
+
+</div>
+
+<!-- SCREEN 2 (QUESTION SCREEN) -->
+<div class="screen" id="screen2">
+
+<h2>One honest question for you ❤️</h2>
+
+<p style="font-size:24px; margin:20px;">
+Smile with your teeth if you love me 😁❤️
+</p>
+
+<button onclick="loveYes()">I’m smiling 😁</button>
+
+<button onclick="loveNo()" id="noBtn">No 😒</button>
+
+<p id="funny" class="hidden" style="margin-top:15px;">
+Hehe, I know you're smiling right now 😌❤️
+</p>
+
+</div>
+
+<!-- SCREEN 3 (MESSAGE SCREEN) -->
+<div class="screen" id="screen3">
+
+<div class="message-box">
+
+<h2>Dear Rav ❤️</h2>
+
+<p>
+
+You are the most beautiful person, inside and out. Even though we have our hard times and kaafi nok-jhok, my love for you never fades.
+<br><br>
+
+I promise you:
+<br><br>
+
+• I will never make you feel bad about yourself  
+<br>
+• I will always love you (good & bad days both)  
+<br>
+• I will always prioritise you  
+<br>
+• I will never let you down  
+<br>
+• I will never break your trust  
+<br>
+• I will always choose YOU ❤️  
+<br><br>
+
+I want to give you the world because you deserve it. Thank you for choosing me.
+<br><br>
+
+My life is yours. I am yours.
+<br><br>
+
+<b>FOR-EVER ❤️</b>
+
+</p>
+
+<button onclick="showSurprise()">Click for surprise 🎁</button>
+
+<p id="surprise" class="hidden" style="margin-top:15px; font-size:20px;">
+You are stuck with me forever now 😌❤️  
+I love you endlessly.
+</p>
+
+</div>
+
+<!-- PHOTOS -->
+<div class="photo-container">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+
+</div>
+
+</div>
+
+<script>
+
+function nextScreen(num){
+
+document.getElementById("screen1").classList.remove("active");
+document.getElementById("screen2").classList.remove("active");
+document.getElementById("screen3").classList.remove("active");
+
+document.getElementById("screen"+num).classList.add("active");
+
+}
+
+function loveYes(){
+
+nextScreen(3);
+
+}
+
+function loveNo(){
+
+let btn = document.getElementById("noBtn");
+
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+
+document.getElementById("funny").style.display="block";
+
+}
+
+function showSurprise(){
+
+document.getElementById("surprise").style.display="block";
+
+}
+
+setInterval(function(){
+
+let heart = document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},6000);
+
+},300);
+
+</script>
+
+</body>
+</html>
